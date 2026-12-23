@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#147d45"><meta name="description" content="অনলাইনে মুদি পণ্য অর্ডার করুন">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>সততা ডিপার্টমেন্টাল স্টোর — অনলাইন অর্ডার</title>
+<style>
+:root{font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;color:#18251d;background:#f4f7f4}*{box-sizing:border-box}body{margin:0}.top{background:#147d45;color:white;padding:22px 16px 26px;border-radius:0 0 22px 22px}.top h1{margin:0 0 5px;font-size:25px}.top p{margin:0;opacity:.9}.wrap{max-width:760px;margin:auto;padding:16px}.notice{background:#e7f4eb;border:1px solid #c5e3ce;padding:12px;border-radius:12px;margin:14px 0}.tools{display:flex;gap:8px;margin:14px 0}.tools input{flex:1}.input,select{width:100%;padding:12px;border:1px solid #cbd5ce;border-radius:10px;font:inherit;background:white}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.item{background:white;border:1px solid #e2e9e3;border-radius:14px;padding:13px}.emoji{font-size:32px}.item h3{font-size:16px;margin:5px 0}.muted{color:#617067;font-size:13px}.price{font-weight:700;color:#147d45;margin:8px 0}.btn{border:0;border-radius:10px;padding:10px 13px;background:#147d45;color:white;font:inherit;font-weight:650;cursor:pointer}.btn.secondary{background:#e7f4eb;color:#12643a}.btn:disabled{opacity:.45}.row{display:flex;align-items:center;justify-content:space-between;gap:8px}.panel{background:white;border:1px solid #e2e9e3;border-radius:14px;padding:15px;margin:16px 0}.panel h2{font-size:19px;margin:0 0 12px}.line{padding:9px 0;border-bottom:1px solid #edf1ed}.line:last-child{border:0}.fields{display:grid;gap:10px}.total{font-size:18px;font-weight:750}.small{font-size:12px;color:#617067;line-height:1.5}footer{text-align:center;color:#718078;padding:18px;font-size:12px}@media(min-width:600px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><h1>🛒 সততা ডিপার্টমেন্টাল স্টোর</h1><p>ঘরে বসে প্রয়োজনীয় বাজার অর্ডার করুন</p></div></header>
+<main class="wrap">
+<div class="notice"><b>📍 ডেলিভারি এলাকা:</b> ফরিদপুর — বাইতুল আমান থেকে আপনার ঠিকানায়।<br><span class="small">ডেলিভারি চার্জ দূরত্ব অনুযায়ী হিসাব হবে। চার্জের হার দোকানদার সেট করবেন।</span></div>
+<div class="tools"><input class="input" id="search" placeholder="পণ্য খুঁজুন…" aria-label="পণ্য খুঁজুন"></div>
+<h2>পণ্যের তালিকা</h2><div class="grid" id="products"></div>
+<section class="panel"><h2>🧺 আপনার ঝুড়ি</h2><div id="cart"><p class="muted">এখনো কোনো পণ্য যোগ করা হয়নি।</p></div><div class="row"><span>পণ্যের মোট</span><b id="subtotal">৳০</b></div></section>
+<section class="panel"><h2>🚚 ডেলিভারি তথ্য</h2><div class="fields">
+<input class="input" id="customer" placeholder="আপনার নাম">
+<input class="input" id="phone" inputmode="tel" placeholder="মোবাইল নম্বর">
+<textarea class="input" id="address" rows="2" placeholder="সম্পূর্ণ ঠিকানা / এলাকার নাম"></textarea>
+<label>দোকান থেকে আনুমানিক দূরত্ব (কিলোমিটার)<input class="input" id="distance" type="number" min="0" step="0.5" placeholder="যেমন: ৩"></label>
+</div><p class="small">ডেমো হিসাবে প্রতি কিলোমিটার ৳১০ ধরা হয়েছে। প্রকৃত চার্জ দোকানদার নিশ্চিত করবেন।</p>
+<div class="row"><span>ডেলিভারি চার্জ (আনুমানিক)</span><b id="delivery">৳০</b></div><div class="row total"><span>সর্বমোট</span><span id="grand">৳০</span></div>
+<button class="btn" style="width:100%;margin-top:14px" id="order">WhatsApp-এ অর্ডার পাঠান</button>
+<p class="small">অর্ডারটি সততা ডিপার্টমেন্টাল স্টোরের WhatsApp নম্বরে পাঠানো হবে: 01997226682</p>
+</section>
+<footer>সততা ডিপার্টমেন্টাল স্টোর · অনলাইন অর্ডার<br>WhatsApp: 01997226682</footer>
+</main>
+<script>
+const shopName='সততা ডিপার্টমেন্টাল স্টোর';
+const shopWhatsApp='8801997226682';
+const products=[
+ {id:1,n:'চাল (১ কেজি)',p:75,e:'🍚',c:'চাল-ডাল'}, {id:2,n:'মসুর ডাল (১ কেজি)',p:130,e:'🫘',c:'চাল-ডাল'},
+ {id:3,n:'সয়াবিন তেল (১ লিটার)',p:175,e:'🫗',c:'তেল-মসলা'}, {id:4,n:'চিনি (১ কেজি)',p:125,e:'🧂',c:'নিত্যপণ্য'},
+ {id:5,n:'আলু (১ কেজি)',p:35,e:'🥔',c:'সবজি'}, {id:6,n:'পেঁয়াজ (১ কেজি)',p:60,e:'🧅',c:'সবজি'},
+ {id:7,n:'ডিম (১২টি)',p:150,e:'🥚',c:'নিত্যপণ্য'}, {id:8,n:'লবণ (১ কেজি)',p:35,e:'🧂',c:'নিত্যপণ্য'}
+];
+const cart={};const taka=n=>'৳'+Math.round(n).toLocaleString('bn-BD');
+function renderProducts(){const q=document.getElementById('search').value.trim();document.getElementById('products').innerHTML=products.filter(x=>x.n.includes(q)||x.c.includes(q)).map(x=>`<article class="item"><div class="emoji">${x.e}</div><h3>${x.n}</h3><div class="muted">${x.c}</div><div class="price">${taka(x.p)}</div><button class="btn" onclick="add(${x.id})">ঝুড়িতে যোগ করুন</button></article>`).join('')||'<p>কোনো পণ্য পাওয়া যায়নি।</p>'}
+function add(id){cart[id]=(cart[id]||0)+1;renderCart()}function change(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];renderCart()}
+function sums(){let sub=products.reduce((s,p)=>s+p.p*(cart[p.id]||0),0);let km=Math.max(0,Number(document.getElementById('distance').value)||0);let fee=km*10;return{sub,fee,grand:sub+fee}}
+function renderCart(){let chosen=products.filter(p=>cart[p.id]);document.getElementById('cart').innerHTML=chosen.length?chosen.map(p=>`<div class="line row"><div>${p.n}<br><b>${taka(p.p*cart[p.id])}</b></div><div class="row"><button class="btn secondary" onclick="change(${p.id},-1)">−</button><b>${cart[p.id]}</b><button class="btn secondary" onclick="change(${p.id},1)">+</button></div></div>`).join(''):'<p class="muted">এখনো কোনো পণ্য যোগ করা হয়নি।</p>';updateTotals()}
+function updateTotals(){let s=sums();document.getElementById('subtotal').textContent=taka(s.sub);document.getElementById('delivery').textContent=taka(s.fee);document.getElementById('grand').textContent=taka(s.grand)}
+document.getElementById('search').addEventListener('input',renderProducts);document.getElementById('distance').addEventListener('input',updateTotals);
+document.getElementById('order').addEventListener('click',()=>{let s=sums();if(!s.sub)return alert('আগে ঝুড়িতে পণ্য যোগ করুন।');let name=document.getElementById('customer').value.trim(),phone=document.getElementById('phone').value.trim(),address=document.getElementById('address').value.trim(),km=document.getElementById('distance').value;if(!name||!phone||!address||!km)return alert('নাম, মোবাইল, ঠিকানা ও দূরত্ব পূরণ করুন।');let lines=products.filter(p=>cart[p.id]).map(p=>`${p.n} × ${cart[p.id]} = ${taka(p.p*cart[p.id])}`).join('\n');let msg=`নতুন অর্ডার\nনাম: ${name}\nমোবাইল: ${phone}\nঠিকানা: ${address}\nদূরত্ব: ${km} কিমি\n\n${lines}\nপণ্যের মোট: ${taka(s.sub)}\nআনুমানিক ডেলিভারি: ${taka(s.fee)}\nসর্বমোট: ${taka(s.grand)}\n\nদয়া করে অর্ডার নিশ্চিত করুন।`;window.open('https://wa.me/'+shopWhatsApp+'?text='+encodeURIComponent(msg),'_blank')});
+renderProducts();renderCart();if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>
